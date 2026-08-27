@@ -471,21 +471,29 @@ document.addEventListener('DOMContentLoaded', () => {
     wireSharedUI();
 
     const provider = (typeof CONFIG !== 'undefined' && CONFIG.MAP_PROVIDER) || 'leaflet';
+    const badge = document.getElementById('engine-badge');
 
     if (provider === 'google') {
         if (!CONFIG.GOOGLE_MAPS_API_KEY || CONFIG.GOOGLE_MAPS_API_KEY === 'YOUR_API_KEY_HERE') {
-            console.error('❌ Google Maps selected but no API key set in js/config.js. Falling back to Leaflet.');
+            console.warn('⚠️ Google Maps selected but no valid API key in js/config.js. Falling back to Leaflet.');
+            if (badge) badge.textContent = 'Engine: Leaflet (Fallback)';
             initLeaflet();
             return;
         }
+        if (badge) badge.textContent = 'Engine: Google Maps';
         // Dynamically load Google Maps API
         const script = document.createElement('script');
         script.src = `https://maps.googleapis.com/maps/api/js?key=${CONFIG.GOOGLE_MAPS_API_KEY}&callback=initMap&v=weekly&libraries=geometry`;
         script.async = true;
         script.defer = true;
-        script.onerror = () => { console.error('❌ Google Maps failed to load. Falling back to Leaflet.'); initLeaflet(); };
+        script.onerror = () => {
+            console.error('❌ Google Maps failed to load. Falling back to Leaflet.');
+            if (badge) badge.textContent = 'Engine: Leaflet (Fallback)';
+            initLeaflet();
+        };
         document.head.appendChild(script);
     } else {
+        if (badge) badge.textContent = 'Engine: Leaflet';
         initLeaflet();
     }
 });
