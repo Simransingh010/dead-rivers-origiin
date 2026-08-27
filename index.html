@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Phantom Rivers — The World's Invisible Water Crisis Atlas. An interactive mapping tool visualizing global water issues.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Phantom Rivers — The World's Invisible Water Crisis Atlas">
+    <meta property="og:description" content="An interactive mapping tool visualizing global water issues including depleted aquifers, dead rivers, and water conflicts.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon: Water drop emoji SVG data URI -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💧</text></svg>">
+    
+    <title>Phantom Rivers — The World's Invisible Water Crisis Atlas</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="theme-dark">
+    <!-- 1. Loading Screen -->
+    <div id="loading-screen" class="loading-screen" aria-live="polite" aria-busy="true">
+        <div class="loading-screen__content">
+            <h1 class="loading-screen__title">PHANTOM RIVERS</h1>
+            <!-- Animated water ripple SVG -->
+            <div class="loading-screen__ripple" aria-hidden="true">
+                <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="10" stroke="var(--color-primary, #00f0ff)" stroke-width="2" fill="none">
+                        <animate attributeName="r" values="10; 40" dur="2s" repeatCount="indefinite" />
+                        <animate attributeName="opacity" values="1; 0" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="50" cy="50" r="10" stroke="var(--color-primary, #00f0ff)" stroke-width="2" fill="none">
+                        <animate attributeName="r" values="10; 40" dur="2s" begin="1s" repeatCount="indefinite" />
+                        <animate attributeName="opacity" values="1; 0" dur="2s" begin="1s" repeatCount="indefinite" />
+                    </circle>
+                </svg>
+            </div>
+            <p class="loading-screen__text">Mapping the invisible water crisis...</p>
+            <div class="loading-screen__progress-bar">
+                <div class="loading-screen__progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Header -->
+    <header id="header" class="header">
+        <div class="header__brand">
+            <div class="header__logo" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                    <path d="M12 2C12 2 4 10 4 15.5C4 19.6421 7.58172 23 12 23C16.4183 23 20 19.6421 20 15.5C20 10 12 2 12 2ZM12 21C8.68629 21 6 18.5376 6 15.5C6 11.5321 11.0024 4.88725 12 3.52445C12.9976 4.88725 18 11.5321 18 15.5C18 18.5376 15.3137 21 12 21Z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="header__title">PHANTOM RIVERS</h1>
+                <p class="header__subtitle">The World's Invisible Water Crisis Atlas</p>
+            </div>
+        </div>
+        
+        <div class="header__actions">
+            <div class="header__search" role="search">
+                <label for="search-input" class="sr-only">Search map</label>
+                <input type="text" id="search-input" class="header__search-input" placeholder="Search location...">
+                <button class="header__search-btn" aria-label="Submit search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+            <button class="header__about-btn" aria-controls="about-modal" aria-expanded="false">About</button>
+        </div>
+    </header>
+
+    <!-- 3. Layer Control Panel -->
+    <aside id="layer-panel" class="layer-panel" aria-label="Map layers">
+        <div class="layer-panel__header">
+            <h2 class="layer-panel__title">DATA LAYERS</h2>
+            <button class="layer-panel__toggle" aria-label="Toggle layer panel" aria-expanded="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="layer-panel__content">
+            <ul class="layer-list">
+                <!-- Layer 1: Ghost Aquifers -->
+                <li class="layer-item">
+                    <label class="layer-toggle" for="layer-aquifers">
+                        <input type="checkbox" id="layer-aquifers" class="layer-toggle__input" checked>
+                        <span class="layer-toggle__slider"></span>
+                        <span class="layer-item__indicator layer-item__indicator--cyan" aria-hidden="true"></span>
+                        <div class="layer-item__info">
+                            <span class="layer-item__name">Ghost Aquifers</span>
+                            <span class="layer-item__desc">Underground water being silently drained</span>
+                        </div>
+                    </label>
+                </li>
+                
+                <!-- Layer 2: Virtual Water Trade -->
+                <li class="layer-item">
+                    <label class="layer-toggle" for="layer-virtual-water">
+                        <input type="checkbox" id="layer-virtual-water" class="layer-toggle__input">
+                        <span class="layer-toggle__slider"></span>
+                        <span class="layer-item__indicator layer-item__indicator--purple" aria-hidden="true"></span>
+                        <div class="layer-item__info">
+                            <span class="layer-item__name">Virtual Water Trade</span>
+                            <span class="layer-item__desc">Hidden water in global commerce</span>
+                        </div>
+                    </label>
+                </li>
+                
+                <!-- Layer 3: Dead Rivers -->
+                <li class="layer-item">
+                    <label class="layer-toggle" for="layer-dead-rivers">
+                        <input type="checkbox" id="layer-dead-rivers" class="layer-toggle__input">
+                        <span class="layer-toggle__slider"></span>
+                        <span class="layer-item__indicator layer-item__indicator--brown" aria-hidden="true"></span>
+                        <div class="layer-item__info">
+                            <span class="layer-item__name">Dead Rivers</span>
+                            <span class="layer-item__desc">Rivers that no longer reach the sea</span>
+                        </div>
+                    </label>
+                </li>
+                
+                <!-- Layer 4: Water Conflicts -->
+                <li class="layer-item">
+                    <label class="layer-toggle" for="layer-conflicts">
+                        <input type="checkbox" id="layer-conflicts" class="layer-toggle__input">
+                        <span class="layer-toggle__slider"></span>
+                        <span class="layer-item__indicator layer-item__indicator--red" aria-hidden="true"></span>
+                        <div class="layer-item__info">
+                            <span class="layer-item__name">Water Conflicts</span>
+                            <span class="layer-item__desc">Where water scarcity drives conflict</span>
+                        </div>
+                    </label>
+                </li>
+                
+                <!-- Layer 5: Rain Shadow Shifts -->
+                <li class="layer-item">
+                    <label class="layer-toggle" for="layer-rain-shadow">
+                        <input type="checkbox" id="layer-rain-shadow" class="layer-toggle__input">
+                        <span class="layer-toggle__slider"></span>
+                        <span class="layer-item__indicator layer-item__indicator--amber" aria-hidden="true"></span>
+                        <div class="layer-item__info">
+                            <span class="layer-item__name">Rain Shadow Shifts</span>
+                            <span class="layer-item__desc">Climate-altered rainfall patterns</span>
+                        </div>
+                    </label>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- 4. Map Container -->
+    <main class="map-container">
+        <div id="map" class="map" aria-label="Interactive map showing global water crisis data"></div>
+    </main>
+
+    <!-- 5. Info Panel -->
+    <aside id="info-panel" class="info-panel" aria-hidden="true" aria-labelledby="info-title">
+        <div class="info-panel__header">
+            <div class="info-panel__icon" aria-hidden="true">
+                <!-- Icon will be injected via JS -->
+            </div>
+            <button class="info-panel__close" aria-label="Close info panel">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="info-panel__content">
+            <h2 id="info-title" class="info-panel__title">Select a feature</h2>
+            <span id="info-badge" class="info-panel__badge"></span>
+            
+            <div id="info-stat" class="info-panel__stat">
+                <!-- Stat highlight injected via JS -->
+            </div>
+            
+            <p id="info-description" class="info-panel__description">
+                Click on map features to view detailed information about specific water crisis zones.
+            </p>
+            
+            <div id="info-impact" class="info-panel__section">
+                <h3 class="info-panel__section-title">Impact</h3>
+                <div class="info-panel__section-content"></div>
+            </div>
+            
+            <div id="info-facts" class="info-panel__section">
+                <h3 class="info-panel__section-title">Key Facts</h3>
+                <ul class="info-panel__list"></ul>
+            </div>
+            
+            <div class="info-panel__footer">
+                <a href="#" class="info-panel__link" target="_blank" rel="noopener noreferrer">Explore Data Sources</a>
+                <div class="info-panel__share">
+                    <button class="btn-share" aria-label="Share this data">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        Share
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 6. Stats Bar -->
+    <div id="stats-bar" class="stats-bar">
+        <div class="stats-bar__item">
+            <div class="stats-bar__icon" aria-hidden="true">🚰</div>
+            <div class="stats-bar__data">
+                <span class="stats-bar__value" data-target="2.1">2.1</span><span class="stats-bar__unit">B</span>
+                <span class="stats-bar__label">People without safe water</span>
+            </div>
+        </div>
+        <div class="stats-bar__item">
+            <div class="stats-bar__icon" aria-hidden="true">🏜️</div>
+            <div class="stats-bar__data">
+                <span class="stats-bar__value" data-target="4">4</span><span class="stats-bar__unit">B</span>
+                <span class="stats-bar__label">Face severe water scarcity</span>
+            </div>
+        </div>
+        <div class="stats-bar__item">
+            <div class="stats-bar__icon" aria-hidden="true">📉</div>
+            <div class="stats-bar__data">
+                <span class="stats-bar__value" data-target="70">70</span><span class="stats-bar__unit">%</span>
+                <span class="stats-bar__label">Aquifers declining faster than replenished</span>
+            </div>
+        </div>
+        <div class="stats-bar__item">
+            <div class="stats-bar__icon" aria-hidden="true">📈</div>
+            <div class="stats-bar__data">
+                <span class="stats-bar__value" data-target="6">6</span><span class="stats-bar__unit">x</span>
+                <span class="stats-bar__label">Water demand increase since 1950</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. About Modal -->
+    <div id="about-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal__overlay" tabindex="-1" data-micromodal-close>
+            <div class="modal__container" role="document">
+                <header class="modal__header">
+                    <h2 id="modal-title" class="modal__title">About Phantom Rivers</h2>
+                    <button class="modal__close" aria-label="Close modal" data-micromodal-close>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </header>
+                <div class="modal__content">
+                    <p>Phantom Rivers maps the world's invisible water crisis — the underground aquifers being silently drained, the thousands of liters of "virtual water" hidden in everyday products, the rivers that no longer reach the sea, and the conflicts brewing over our most precious resource.</p>
+                    <p>While 71% of Earth is covered in water, only 0.5% is available fresh water. This atlas makes the invisible visible.</p>
+                    
+                    <h3 class="modal__subtitle">Data Sources</h3>
+                    <ul class="modal__sources-list">
+                        <li><a href="#" target="_blank" rel="noopener">GRACE satellite data (NASA/GFZ)</a> - Groundwater depletion</li>
+                        <li><a href="#" target="_blank" rel="noopener">UNESCO World Water Assessment Programme</a> - Global statistics</li>
+                        <li><a href="#" target="_blank" rel="noopener">World Resources Institute (Aqueduct)</a> - Water risk and stress</li>
+                        <li><a href="#" target="_blank" rel="noopener">Water Footprint Network</a> - Virtual water trade</li>
+                    </ul>
+                </div>
+                <footer class="modal__footer">
+                    <p class="modal__attribution">Data visualization for awareness. Sources: GRACE satellite data, UNESCO, World Resources Institute, Water Footprint Network</p>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

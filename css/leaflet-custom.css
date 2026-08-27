@@ -1,0 +1,141 @@
+/* Leaflet Customizations for Dark Theme */
+
+.leaflet-container {
+  background: #0a0e1a; /* Match var(--deep-ocean) */
+  font-family: 'Inter', sans-serif;
+}
+
+/* CartoDB Dark Matter tiles are already dark — no filter needed */
+
+/* Custom Zoom Controls */
+.leaflet-bar {
+  border: 1px solid rgba(119, 141, 169, 0.2) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background-color: rgba(13, 27, 42, 0.85) !important;
+  color: #00b4d8 !important;
+  border-bottom: 1px solid rgba(119, 141, 169, 0.2) !important;
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+}
+
+.leaflet-bar a:last-child {
+  border-bottom: none !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: #1b2838 !important;
+  color: #fff !important;
+}
+
+.leaflet-control-zoom-in, .leaflet-control-zoom-out {
+  font-size: 18px !important;
+}
+
+/* Custom Popups */
+.leaflet-popup-content-wrapper {
+  background: rgba(13, 27, 42, 0.9) !important;
+  color: #e0e1dd !important;
+  border: 1px solid rgba(119, 141, 169, 0.3) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.leaflet-popup-tip {
+  background: rgba(13, 27, 42, 0.9) !important;
+  border: 1px solid rgba(119, 141, 169, 0.3) !important;
+  box-shadow: none !important;
+}
+
+.leaflet-popup-content {
+  margin: 16px !important;
+  line-height: 1.5 !important;
+}
+
+.leaflet-popup-content h3 {
+  color: #00b4d8;
+  font-family: 'Space Grotesk', sans-serif;
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.leaflet-popup-content p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(224, 225, 221, 0.8);
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: #778da9 !important;
+  padding: 8px 8px 0 0 !important;
+  transition: color 0.2s;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: #fff !important;
+}
+
+/* Attribution Control */
+.leaflet-control-attribution {
+  background: rgba(10, 14, 26, 0.7) !important;
+  color: #778da9 !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-top-left-radius: 4px;
+}
+
+.leaflet-control-attribution a {
+  color: #00b4d8 !important;
+}
+
+/* Interactive paths (e.g., lines, polygons) */
+.leaflet-interactive {
+  transition: stroke-width 0.2s, stroke-opacity 0.2s, fill-opacity 0.2s;
+}
+
+.leaflet-interactive:hover {
+  stroke-opacity: 1 !important;
+  fill-opacity: 0.8 !important;
+}
+
+/* Flow lines animation class for paths */
+.path-flow-animation {
+  stroke-dasharray: 5, 10;
+  animation: flowAnimation 1s linear infinite;
+}
+
+/* Custom tooltips matching the app theme */
+.custom-tooltip {
+  background: rgba(13, 27, 42, 0.92) !important;
+  border: 1px solid rgba(0, 180, 216, 0.3) !important;
+  color: #e0e1dd !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  line-height: 1.5 !important;
+}
+
+.custom-tooltip::before {
+  border-top-color: rgba(0, 180, 216, 0.3) !important;
+}
+
+/* Leaflet tooltip defaults override */
+.leaflet-tooltip {
+  z-index: 900 !important;
+}
